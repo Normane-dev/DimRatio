@@ -8,15 +8,32 @@ const sweeps = [
   ["stone-lamp", "Stone table lamp", "Height"],
   ["wood-bookcase", "Wood bookcase", "Height"],
   ["white-stool", "White bar stool", "Height"],
+  ["nailhead-bench", "Nailhead bench", "Depth",
+    { Increase: [10, 30, 50], Decrease: [10, 30] }],
+  ["drawer-cabinet", "White drawer cabinet", "Height",
+    { Increase: [10, 30, 50], Decrease: [10, 30, 40] }],
 ];
+// The Stage 29 orbit panels use the same 512px frame and these verified pixel rows.
+const wideFrameRows = [300, 256, 211];
 const external = [
-  ["wood-table", "Wood table", "Depth"],
-  ["stone-lamp", "Stone table lamp", "Height"],
+  ["wood-table", "Wood table", "Depth +20%"],
+  ["stone-lamp", "Stone table lamp", "Height +20%"],
+  ["red-chair", "Red armchair", "Width +30%", {
+    "Width −30%": ["width_m30", wideFrameRows],
+    "Width +30%": ["width_p30", wideFrameRows],
+    "Width +50%": ["width_p50", wideFrameRows],
+  }],
+  ["white-stool", "White bar stool", "Height −10%", {
+    "Height −10%": ["height_m10", wideFrameRows],
+    "Height +50%": ["height_p50", wideFrameRows],
+  }],
 ];
 const ablations = [
   ["white-stool", "White bar stool", "Height +40%"],
   ["globe-lamp", "Globe wall lamp", "Height −40%"],
   ["blue-sofa", "Blue sofa", "Depth +40%"],
+  ["nailhead-bench-depth_p40", "Nailhead bench", "Depth +40%"],
+  ["drawer-cabinet-height_m30", "White drawer cabinet", "Height −30%"],
 ];
 
 function element(tag, text, name) {
@@ -111,12 +128,12 @@ function carousel(target, cases, render) {
   show();
 }
 
-function sweep([slug, title, axis]) {
+function sweep([slug, title, axis, selected]) {
   const outer = element("div");
   const grid = board("sweep");
   const draws = direction => {
     grid.content.replaceChildren(columns(labels));
-    const conditions = [0, 10, 20, 30, 40, 50];
+    const conditions = [0, ...(selected?.[direction] ?? [10, 20, 30, 40, 50])];
     for (const dose of conditions) {
       const row = element("div", "", "board-row");
       const sign = direction === "Increase" ? "+" : "−";
@@ -155,17 +172,16 @@ function labeledPanel(src, alt, width, height, samplingHeights) {
   return wrap;
 }
 
-function epiViewGuide(slug, title, axis) {
+function epiViewGuide(slug, title, edit, condition, rows) {
   const guide = element("figure", "", "epi-view-guide");
   const frames = element("div", "", "epi-guide-frames");
-  const condition = `${axis.toLowerCase()}_p20`;
-  // Verified against each RGB EPI render manifest; rows counted from image top.
-  const scanlines = [["65%", 208], ["50%", 256], ["35%", 303]];
+  // Rows come from the matched render manifests, ordered bottom to top.
+  const scanlines = [["65%", rows[2]], ["50%", rows[1]], ["35%", rows[0]]];
   for (const [yaw, label] of [["000", "Front · 0°"], ["060", "60°"], ["120", "120°"]]) {
     const tile = element("div", "", "epi-guide-tile");
     const frame = element("div", "", "epi-guide-frame");
     frame.append(picture(`${assets}/epi-guide/${slug}/${condition}_${yaw}.png`,
-      `${title}, DimRatio, ${axis} +20%, orbit view ${label}${yaw === "000" ? " with sampling rows marked at 35%, 50%, and 65% of object height" : ""}`, 512, 512));
+      `${title}, DimRatio, ${edit}, orbit view ${label}${yaw === "000" ? " with sampling rows marked at 35%, 50%, and 65% of object height" : ""}`, 512, 512));
     if (yaw === "000") {
       for (const [level, row] of scanlines) {
         const arrow = element("div", "", "epi-guide-arrow");
@@ -182,18 +198,20 @@ function epiViewGuide(slug, title, axis) {
   return guide;
 }
 
-function compare([slug, title, defaultAxis]) {
+function compare([slug, title, defaultEdit, selected]) {
   const wrap = element("div");
   const panels = element("div");
-  const draw = axis => {
-    panels.replaceChildren(epiViewGuide(slug, title, axis), labeledPanel(
-      `${assets}/labeled/comparison/${slug}/${axis.toLowerCase()}_p20.webp`,
-      `${title}, requested edit: ${axis} +20%. Rows: TRELLIS, GaussianEditor, DimRatio. Columns: EPI scanlines at 35%, 50%, and 65% of object height above the base.`,
+  const edits = selected ?? Object.fromEntries(["Width", "Depth", "Height"].map(axis =>
+    [`${axis} +20%`, [`${axis.toLowerCase()}_p20`, [303, 256, 208]]]));
+  const draw = edit => {
+    const [key, rows] = edits[edit];
+    panels.replaceChildren(epiViewGuide(slug, title, edit, key, rows), labeledPanel(
+      `${assets}/labeled/comparison/${slug}/${key}.webp`,
+      `${title}, requested edit: ${edit}. Rows: TRELLIS, GaussianEditor, DimRatio. Columns: EPI scanlines at 35%, 50%, and 65% of object height above the base.`,
       1118, 405, ["Lower (35%)", "Middle (50%)", "Upper (65%)"]));
   };
-  wrap.append(options(["Width", "Depth", "Height"].map(axis => axis + " +20%"),
-    defaultAxis + " +20%", option => draw(option.split(" ")[0])), panels);
-  draw(defaultAxis);
+  wrap.append(options(Object.keys(edits), defaultEdit, draw), panels);
+  draw(defaultEdit);
   return wrap;
 }
 

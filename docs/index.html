@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="DimRatio: geometric multi-view generation with explicit dimension control.">
   <title>DimRatio — Geometric Multi-view Generation</title>
-  <link rel="stylesheet" href="gallery.css?v=paper-type-scale">
-  <script src="gallery.js?v=epi-view-guide" defer></script>
+  <link rel="stylesheet" href="gallery.css?v=wave2-cases">
+  <script src="gallery.js?v=wave2-cases" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#results">Skip to results</a>
@@ -67,14 +67,14 @@
     </nav>
     <section id="dimension-sweep" class="result-section" aria-labelledby="dimension-sweep-title">
       <h3 id="dimension-sweep-title">Dimension Sweep</h3>
-      <p>The first row shows the original six generated views. Under the same framing, each subsequent row changes one dimension by the specified amount.</p>
+      <p>The first row shows the original six generated views. Under the same framing, each subsequent row changes one dimension by the specified amount. The examples shown vary by case.</p>
       <div id="sweep-gallery"></div>
       <noscript><p>Enable JavaScript to browse all cases and conditions, or see the <a href="https://github.com/Normane-dev/DimRatio#dimension-sweep">static previews</a>.</p></noscript>
       <p class="gallery-note">At the ±50% bounds, the DAAW constraints yield uniform scaling along the edited axis.</p>
     </section>
     <section id="method-comparison" class="result-section" aria-labelledby="method-comparison-title">
       <h3 id="method-comparison-title">Comparison with External Methods</h3>
-      <p><strong>Requested edit.</strong> Width, Depth, and Height +20% specify which dimension to increase. TRELLIS and GaussianEditor receive text instructions rather than explicit scale factors.</p>
+      <p><strong>Requested edit.</strong> The controls select a dimension and the requested percentage change. TRELLIS and GaussianEditor receive text instructions rather than explicit scale factors.</p>
       <p><strong>How to read the EPI columns.</strong> The arrows on the front view show where we take the pixel strips. For the middle column, take the strip marked 50% from each of the 204 views and stack them in camera order. The other columns do the same at 35% and 65%. Each column uses the same sampling height for all methods.</p>
       <div id="external-gallery"></div>
     </section>
