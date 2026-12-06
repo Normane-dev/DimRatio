@@ -2,9 +2,7 @@
 
 **[Open the interactive project page ↗](https://normane-dev.github.io/DimRatio/)**
 
-[Browse cases and switch positive/negative edits](https://normane-dev.github.io/DimRatio/#dimension-sweep) · [Compare external methods](https://normane-dev.github.io/DimRatio/#method-comparison) · [Explore the control ablation](https://normane-dev.github.io/DimRatio/#control-ablation)
-
-The project page has Previous/Next case and Increase/Decrease controls. Static previews are embedded below for quick viewing in GitHub.
+The page includes six-view sweeps with positive and negative edits from 10% to 50%, RGB EPI comparisons with TRELLIS and GaussianEditor, and an ablation of Independent 2D, Shared 2D, and DimRatio (Shared 3D). Use **Previous / Next case** to browse objects and **Increase / Decrease** to switch the direction of the sweep. Static previews are included below.
 
 This repository accompanies **DimRatio**, a framework for **Geometric Multi-view Generation**. Given an object image and target dimensions, the task is to generate a complete set of standard-view product images whose proportions correctly reflect the requested dimensional changes.
 
@@ -60,15 +58,11 @@ At the ±50% bounds, the DAAW constraints yield uniform scaling along the edited
 | :--- | :--- |
 | ![Wood table RGB EPIs with labeled method rows and semantic-height columns](docs/assets/case-gallery/labeled/comparison/wood-table/depth_p20.webp) | ![Stone table lamp RGB EPIs with labeled method rows and semantic-height columns](docs/assets/case-gallery/labeled/comparison/stone-lamp/height_p20.webp) |
 
-[Switch cases and axes in the full comparison ↗](https://normane-dev.github.io/DimRatio/#method-comparison)
-
 ### Control mechanism ablation
 
 | White bar stool · Height +40% | Globe wall lamp · Height −40% |
 | :--- | :--- |
 | ![White bar stool control ablation with labeled method rows and view columns](docs/assets/case-gallery/labeled/ablation/white-stool.webp) | ![Globe wall lamp control ablation with labeled method rows and view columns](docs/assets/case-gallery/labeled/ablation/globe-lamp.webp) |
-
-[Browse more control ablation examples ↗](https://normane-dev.github.io/DimRatio/#control-ablation)
 
 ## Review artifact scope
 
@@ -151,10 +145,6 @@ warped_vertices, diagnostics = transform_by_axis_scales(
     normals=vertex_normals,
 )
 ```
-
-## GitHub Pages
-
-The [interactive project page](https://normane-dev.github.io/DimRatio/) is published from [`docs/index.html`](docs/index.html).
 
 ## Anonymity and release statement
 
