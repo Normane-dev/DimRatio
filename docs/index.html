@@ -13,8 +13,15 @@
     img{display:block;width:100%;height:auto;margin:28px 0;border:1px solid var(--line);border-radius:14px;background:white}
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{padding:22px;border:1px solid var(--line);border-radius:16px;background:white}
     code,pre{font-family:Consolas,monospace}pre{overflow:auto;padding:20px;border-radius:14px;background:#111827;color:#e5edf8}
+    .dose-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .dose-card{margin:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+    .dose-card h4{margin:0;font-size:1.03rem}
+    .dose-views{margin:2px 0 10px;color:var(--muted);font-size:.86rem}
+    .dose-labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-size:.85rem;font-variant-numeric:tabular-nums}
+    .dose-card img{margin:4px 0 0;border-radius:5px}
+    .gallery-note{color:var(--muted);font-size:.9rem}
     footer{margin-top:58px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted)}
-    @media(max-width:760px){h1{font-size:36px}.grid{grid-template-columns:1fr}.hero{padding:28px}}
+    @media(max-width:760px){h1{font-size:36px}.grid,.dose-grid{grid-template-columns:1fr}.hero{padding:28px}}
   </style>
 </head>
 <body><main>
@@ -35,6 +42,33 @@
   <h2>Qualitative results</h2>
   <img src="assets/complete_function.png" alt="Qualitative dimension-control results">
   <p>The figure shows basic six-view completion and independent increases in depth, height, and width. Dashed boxes indicate the views affected by each dimension change.</p>
+  <section id="dimension-sweep" aria-labelledby="dimension-sweep-title">
+    <h3 id="dimension-sweep-title">Dimension sweep</h3>
+    <p>Each example shows DimRatio outputs at the original size and two requested changes along one axis. The camera framing is fixed within each view across the three conditions.</p>
+    <div class="dose-grid">
+      <figure class="dose-card">
+        <figcaption><h4>Red armchair · Width</h4><p class="dose-views">Front (top row) and top (bottom row)</p></figcaption>
+        <div class="dose-labels"><span>−10%</span><span>Original</span><span>+10%</span></div>
+        <a href="assets/dimension-sweep/red-chair-width-10.webp"><img loading="lazy" width="678" height="451" src="assets/dimension-sweep/red-chair-width-10.webp" alt="Red armchair front and top views for narrower, original, and wider requested widths"></a>
+      </figure>
+      <figure class="dose-card">
+        <figcaption><h4>Globe wall lamp · Height</h4><p class="dose-views">Front (top row) and right (bottom row)</p></figcaption>
+        <div class="dose-labels"><span>−30%</span><span>Original</span><span>+30%</span></div>
+        <a href="assets/dimension-sweep/globe-lamp-height-30.webp"><img loading="lazy" width="678" height="451" src="assets/dimension-sweep/globe-lamp-height-30.webp" alt="Globe wall lamp front and right views for shorter, original, and taller requested heights"></a>
+      </figure>
+      <figure class="dose-card">
+        <figcaption><h4>White bar stool · Height</h4><p class="dose-views">Front (top row) and right (bottom row)</p></figcaption>
+        <div class="dose-labels"><span>−40%</span><span>Original</span><span>+40%</span></div>
+        <a href="assets/dimension-sweep/bar-stool-height-40.webp"><img loading="lazy" width="678" height="451" src="assets/dimension-sweep/bar-stool-height-40.webp" alt="White bar stool front and right views for shorter, original, and taller requested heights"></a>
+      </figure>
+      <figure class="dose-card">
+        <figcaption><h4>Blue sofa · Depth</h4><p class="dose-views">Right (top row) and top (bottom row)</p></figcaption>
+        <div class="dose-labels"><span>−50%</span><span>Original</span><span>+50%</span></div>
+        <a href="assets/dimension-sweep/blue-sofa-depth-50.webp"><img loading="lazy" width="678" height="451" src="assets/dimension-sweep/blue-sofa-depth-50.webp" alt="Blue sofa right and top views for shallower, original, and deeper requested depths"></a>
+      </figure>
+    </div>
+    <p class="gallery-note">Percentages denote requested changes. Each panel contains selected generated views. At the ±50% bounds, the DAAW constraints yield uniform scaling along the edited axis.</p>
+  </section>
   <h2>Runnable ShapeSync verification</h2>
   <p>The released CPU demo verifies DAAW, fixed shared-camera framing, and geometry-control rendering on a procedural mesh; it does not redistribute benchmark or commercial product assets.</p>
   <pre>pip install -r requirements.txt

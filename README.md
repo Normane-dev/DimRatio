@@ -17,6 +17,18 @@ During input preparation, the reference image is expanded into horizontal views 
 
 The figure shows the basic six-view completion and independent `+20%` changes in depth, height, and width. Dashed boxes indicate the views affected by each dimension change.
 
+## Dimension sweep
+
+Selected DimRatio outputs with fixed framing within each view. Columns show the negative edit, the original, and the positive edit. Percentages are the requested changes.
+
+| Red armchair · Width ±10% | Globe wall lamp · Height ±30% |
+| --- | --- |
+| ![Red armchair, front and top](docs/assets/dimension-sweep/red-chair-width-10.webp) | ![Globe wall lamp, front and right](docs/assets/dimension-sweep/globe-lamp-height-30.webp) |
+| **White bar stool · Height ±40%** | **Blue sofa · Depth ±50%** |
+| ![White bar stool, front and right](docs/assets/dimension-sweep/bar-stool-height-40.webp) | ![Blue sofa, right and top](docs/assets/dimension-sweep/blue-sofa-depth-50.webp) |
+
+At the ±50% bounds, the DAAW constraints yield uniform scaling along the edited axis.
+
 ## Review artifact scope
 
 The included CPU demo verifies the released geometric components of ShapeSync. It starts from a procedurally generated proxy mesh, applies a requested width, depth, or height ratio using DAAW, fixes the cameras over the complete allowed condition set, and exports shaded, normal-RGB, and position-RGB six-view renderings.
