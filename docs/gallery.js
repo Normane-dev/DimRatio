@@ -121,13 +121,9 @@ function sweep([slug, title, axis]) {
   return outer;
 }
 
-function matrix(names, rows, src, alt, width, height) {
+function labeledPanel(src, alt, width, height) {
   const grid = board("comparison");
-  const line = element("div", "", "board-row");
-  const rowLabels = element("div", "", "row-labels");
-  rowLabels.append(...rows.map(row => element("strong", row)));
-  line.append(rowLabels, picture(src, alt, width, height));
-  grid.content.append(columns(names), line);
+  grid.content.append(picture(src, alt, width, height));
   return grid.shell;
 }
 
@@ -135,10 +131,10 @@ function compare([slug, title, defaultAxis]) {
   const wrap = element("div");
   const panels = element("div");
   const draw = axis => {
-    panels.replaceChildren(matrix(["TRELLIS", "GaussianEditor", "DimRatio"],
-      ["0.35 height", "0.50 height", "0.65 height"],
-      `${assets}/comparison/${slug}/${axis.toLowerCase()}_p20.webp`,
-      `${title}, ${axis} +20% RGB EPI comparison at three semantic heights`, 904, 361));
+    panels.replaceChildren(labeledPanel(
+      `${assets}/labeled/comparison/${slug}/${axis.toLowerCase()}_p20.webp`,
+      `${title}, ${axis} +20%. Rows: TRELLIS, GaussianEditor, DimRatio. Columns: semantic heights 0.35, 0.50, 0.65.`,
+      1118, 405));
   };
   wrap.append(options(["Width", "Depth", "Height"].map(axis => axis + " +20%"),
     defaultAxis + " +20%", option => draw(option.split(" ")[0])), panels);
@@ -151,7 +147,8 @@ carousel("external-gallery", external, compare);
 carousel("ablation-gallery", ablations, ([slug, title, condition]) => {
   const wrap = element("div");
   wrap.append(element("p", `Requested change: ${condition}`, "gallery-note"),
-    matrix(["Front", "Right", "Top"], ["Independent 2D", "Shared 2D", "DimRatio (Shared 3D)"],
-      `${assets}/ablation/${slug}.webp`, `${title}, ${condition}, control mechanism ablation`, 574, 574));
+    labeledPanel(`${assets}/labeled/ablation/${slug}.webp`,
+      `${title}, ${condition}. Rows: Independent 2D, Shared 2D, DimRatio (Shared 3D). Columns: Front, Right, Top.`,
+      788, 618));
   return wrap;
 });

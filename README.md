@@ -56,21 +56,17 @@ At the ±50% bounds, the DAAW constraints yield uniform scaling along the edited
 
 ### External methods
 
-The RGB EPI columns are **TRELLIS / GaussianEditor / DimRatio**. The rows correspond to semantic heights **0.35 / 0.50 / 0.65**.
-
 | Wood table · Depth +20% | Stone table lamp · Height +20% |
 | :--- | :--- |
-| ![Wood table RGB EPIs from TRELLIS, GaussianEditor, and DimRatio](docs/assets/case-gallery/comparison/wood-table/depth_p20.webp) | ![Stone table lamp RGB EPIs from TRELLIS, GaussianEditor, and DimRatio](docs/assets/case-gallery/comparison/stone-lamp/height_p20.webp) |
+| ![Wood table RGB EPIs with labeled method rows and semantic-height columns](docs/assets/case-gallery/labeled/comparison/wood-table/depth_p20.webp) | ![Stone table lamp RGB EPIs with labeled method rows and semantic-height columns](docs/assets/case-gallery/labeled/comparison/stone-lamp/height_p20.webp) |
 
 [Switch cases and axes in the full comparison ↗](https://normane-dev.github.io/DimRatio/#method-comparison)
 
 ### Control mechanism ablation
 
-The rows are **Independent 2D / Shared 2D / DimRatio (Shared 3D)**. The columns show **Front / Right / Top**.
-
 | White bar stool · Height +40% | Globe wall lamp · Height −40% |
 | :--- | :--- |
-| ![White bar stool control ablation](docs/assets/case-gallery/ablation/white-stool.webp) | ![Globe wall lamp control ablation](docs/assets/case-gallery/ablation/globe-lamp.webp) |
+| ![White bar stool control ablation with labeled method rows and view columns](docs/assets/case-gallery/labeled/ablation/white-stool.webp) | ![Globe wall lamp control ablation with labeled method rows and view columns](docs/assets/case-gallery/labeled/ablation/globe-lamp.webp) |
 
 [Browse more control ablation examples ↗](https://normane-dev.github.io/DimRatio/#control-ablation)
 
