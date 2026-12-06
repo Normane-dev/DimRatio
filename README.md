@@ -1,5 +1,11 @@
 # DimRatio — Anonymous Review Artifact
 
+**[Open the interactive project page ↗](https://normane-dev.github.io/DimRatio/)**
+
+[Browse cases and switch positive/negative edits](https://normane-dev.github.io/DimRatio/#dimension-sweep) · [Compare external methods](https://normane-dev.github.io/DimRatio/#method-comparison) · [Explore the control ablation](https://normane-dev.github.io/DimRatio/#control-ablation)
+
+The project page has Previous/Next case and Increase/Decrease controls. Static previews are embedded below for quick viewing in GitHub.
+
 This repository accompanies **DimRatio**, a framework for **Geometric Multi-view Generation**. Given an object image and target dimensions, the task is to generate a complete set of standard-view product images whose proportions correctly reflect the requested dimensional changes.
 
 Existing multi-view generation methods often provide limited viewpoint coverage, while text- or layout-based proportion controls do not impose a shared geometric condition across views. DimRatio addresses these limitations through two coordinated blocks:
@@ -30,12 +36,43 @@ The red armchair is shown from the same six cameras across the sweep. The views 
 | +40% | ![Width plus 40 percent](docs/assets/case-gallery/sweep/red-chair/width_p40.webp) |
 | +50% | ![Width plus 50 percent](docs/assets/case-gallery/sweep/red-chair/width_p50.webp) |
 
+<details>
+<summary>Show negative width changes (−10% to −50%)</summary>
+
+| Requested width change | Generated six views |
+| :--- | :--- |
+| **Original** | ![Original red armchair six views](docs/assets/case-gallery/sweep/red-chair/baseline.webp) |
+| −10% | ![Width minus 10 percent](docs/assets/case-gallery/sweep/red-chair/width_m10.webp) |
+| −20% | ![Width minus 20 percent](docs/assets/case-gallery/sweep/red-chair/width_m20.webp) |
+| −30% | ![Width minus 30 percent](docs/assets/case-gallery/sweep/red-chair/width_m30.webp) |
+| −40% | ![Width minus 40 percent](docs/assets/case-gallery/sweep/red-chair/width_m40.webp) |
+| −50% | ![Width minus 50 percent](docs/assets/case-gallery/sweep/red-chair/width_m50.webp) |
+
+</details>
+
 At the ±50% bounds, the DAAW constraints yield uniform scaling along the edited axis.
 
 ## Additional comparisons
 
-- **External methods.** [Wood table, depth +20%](docs/assets/case-gallery/comparison/wood-table/depth_p20.webp) and [stone table lamp, height +20%](docs/assets/case-gallery/comparison/stone-lamp/height_p20.webp) compare RGB EPIs across TRELLIS, GaussianEditor, and DimRatio, in that column order. Rows correspond to semantic heights 0.35, 0.50, and 0.65.
-- **Control mechanism ablation.** [White bar stool, height +40%](docs/assets/case-gallery/ablation/white-stool.webp) compares Independent 2D, Shared 2D, and DimRatio (Shared 3D), in that row order. Columns show Front, Right, and Top.
+### External methods
+
+The RGB EPI columns are **TRELLIS / GaussianEditor / DimRatio**. The rows correspond to semantic heights **0.35 / 0.50 / 0.65**.
+
+| Wood table · Depth +20% | Stone table lamp · Height +20% |
+| :--- | :--- |
+| ![Wood table RGB EPIs from TRELLIS, GaussianEditor, and DimRatio](docs/assets/case-gallery/comparison/wood-table/depth_p20.webp) | ![Stone table lamp RGB EPIs from TRELLIS, GaussianEditor, and DimRatio](docs/assets/case-gallery/comparison/stone-lamp/height_p20.webp) |
+
+[Switch cases and axes in the full comparison ↗](https://normane-dev.github.io/DimRatio/#method-comparison)
+
+### Control mechanism ablation
+
+The rows are **Independent 2D / Shared 2D / DimRatio (Shared 3D)**. The columns show **Front / Right / Top**.
+
+| White bar stool · Height +40% | Globe wall lamp · Height −40% |
+| :--- | :--- |
+| ![White bar stool control ablation](docs/assets/case-gallery/ablation/white-stool.webp) | ![Globe wall lamp control ablation](docs/assets/case-gallery/ablation/globe-lamp.webp) |
+
+[Browse more control ablation examples ↗](https://normane-dev.github.io/DimRatio/#control-ablation)
 
 ## Review artifact scope
 
@@ -121,7 +158,7 @@ warped_vertices, diagnostics = transform_by_axis_scales(
 
 ## GitHub Pages
 
-An accompanying static project page is provided in [`docs/index.html`](docs/index.html). After uploading the repository, enable GitHub Pages with the `/docs` folder as its source.
+The [interactive project page](https://normane-dev.github.io/DimRatio/) is published from [`docs/index.html`](docs/index.html).
 
 ## Anonymity and release statement
 
