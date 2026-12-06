@@ -19,15 +19,23 @@ The figure shows the basic six-view completion and independent `+20%` changes in
 
 ## Dimension sweep
 
-Selected DimRatio outputs with fixed framing within each view. Columns show the negative edit, the original, and the positive edit. Percentages are the requested changes.
+The red armchair is shown from the same six cameras across the sweep. The views are ordered Front, Right, Back, Left, Top, Bottom.
 
-| Red armchair · Width ±10% | Globe wall lamp · Height ±30% |
-| --- | --- |
-| ![Red armchair, front and top](docs/assets/dimension-sweep/red-chair-width-10.webp) | ![Globe wall lamp, front and right](docs/assets/dimension-sweep/globe-lamp-height-30.webp) |
-| **White bar stool · Height ±40%** | **Blue sofa · Depth ±50%** |
-| ![White bar stool, front and right](docs/assets/dimension-sweep/bar-stool-height-40.webp) | ![Blue sofa, right and top](docs/assets/dimension-sweep/blue-sofa-depth-50.webp) |
+| Requested width change | Generated six views |
+| :--- | :--- |
+| **Original** | ![Original red armchair six views](docs/assets/case-gallery/sweep/red-chair/baseline.webp) |
+| +10% | ![Width plus 10 percent](docs/assets/case-gallery/sweep/red-chair/width_p10.webp) |
+| +20% | ![Width plus 20 percent](docs/assets/case-gallery/sweep/red-chair/width_p20.webp) |
+| +30% | ![Width plus 30 percent](docs/assets/case-gallery/sweep/red-chair/width_p30.webp) |
+| +40% | ![Width plus 40 percent](docs/assets/case-gallery/sweep/red-chair/width_p40.webp) |
+| +50% | ![Width plus 50 percent](docs/assets/case-gallery/sweep/red-chair/width_p50.webp) |
 
 At the ±50% bounds, the DAAW constraints yield uniform scaling along the edited axis.
+
+## Additional comparisons
+
+- **External methods.** [Wood table, depth +20%](docs/assets/case-gallery/comparison/wood-table/depth_p20.webp) and [stone table lamp, height +20%](docs/assets/case-gallery/comparison/stone-lamp/height_p20.webp) compare RGB EPIs across TRELLIS, GaussianEditor, and DimRatio, in that column order. Rows correspond to semantic heights 0.35, 0.50, and 0.65.
+- **Control mechanism ablation.** [White bar stool, height +40%](docs/assets/case-gallery/ablation/white-stool.webp) compares Independent 2D, Shared 2D, and DimRatio (Shared 3D), in that row order. Columns show Front, Right, and Top.
 
 ## Review artifact scope
 
