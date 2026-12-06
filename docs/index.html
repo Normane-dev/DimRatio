@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="DimRatio: geometric multi-view generation with explicit dimension control.">
   <title>DimRatio — Geometric Multi-view Generation</title>
-  <link rel="stylesheet" href="gallery.css?v=paper-authors">
-  <script src="gallery.js?v=paper-layout" defer></script>
+  <link rel="stylesheet" href="gallery.css?v=epi-view-guide">
+  <script src="gallery.js?v=epi-view-guide" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#results">Skip to results</a>
@@ -70,7 +70,8 @@
     </section>
     <section id="method-comparison" class="result-section" aria-labelledby="method-comparison-title">
       <h3 id="method-comparison-title">Comparison with External Methods</h3>
-      <p>RGB epipolar-plane images (EPIs) from 204 horizontal views. The +20% labels indicate requested changes; TRELLIS and GaussianEditor receive semantic instructions.</p>
+      <p><strong>Requested edit.</strong> Width, Depth, and Height +20% specify which dimension to increase. TRELLIS and GaussianEditor receive text instructions rather than explicit scale factors.</p>
+      <p><strong>How to read the EPI columns.</strong> The arrows on the front view show where we take the pixel strips. For the middle column, take the strip marked 50% from each of the 204 views and stack them in camera order. The other columns do the same at 35% and 65%. Each column uses the same sampling height for all methods.</p>
       <div id="external-gallery"></div>
     </section>
     <section id="control-ablation" class="result-section" aria-labelledby="control-ablation-title">

@@ -134,22 +134,62 @@ function sweep([slug, title, axis]) {
   return outer;
 }
 
-function labeledPanel(src, alt, width, height) {
+function labeledPanel(src, alt, width, height, samplingHeights) {
   const grid = board("comparison");
   const wrap = element("div");
-  grid.content.append(picture(src, alt, width, height));
+  const image = picture(src, alt, width, height);
+  if (samplingHeights) {
+    const heading = element("div", "", "epi-heading");
+    heading.setAttribute("aria-hidden", "true");
+    const title = element("div", "Where we take the pixel strip", "epi-heading-title");
+    const levels = element("div", "", "epi-heading-levels");
+    levels.append(...samplingHeights.map(level => element("span", level)));
+    heading.append(title, levels);
+    const panel = element("div", "", "epi-image");
+    panel.append(image);
+    grid.content.append(heading, panel);
+  } else {
+    grid.content.append(image);
+  }
   wrap.append(element("p", "Swipe or scroll to see the full comparison →", "scroll-hint"), grid.shell);
   return wrap;
+}
+
+function epiViewGuide(slug, title, axis) {
+  const guide = element("figure", "", "epi-view-guide");
+  const frames = element("div", "", "epi-guide-frames");
+  const condition = `${axis.toLowerCase()}_p20`;
+  // Verified against each RGB EPI render manifest; rows counted from image top.
+  const scanlines = [["65%", 208], ["50%", 256], ["35%", 303]];
+  for (const [yaw, label] of [["000", "Front · 0°"], ["060", "60°"], ["120", "120°"]]) {
+    const tile = element("div", "", "epi-guide-tile");
+    const frame = element("div", "", "epi-guide-frame");
+    frame.append(picture(`${assets}/epi-guide/${slug}/${condition}_${yaw}.png`,
+      `${title}, DimRatio, ${axis} +20%, orbit view ${label}${yaw === "000" ? " with sampling rows marked at 35%, 50%, and 65% of object height" : ""}`, 512, 512));
+    if (yaw === "000") {
+      for (const [level, row] of scanlines) {
+        const arrow = element("div", "", "epi-guide-arrow");
+        arrow.style.top = `${(row + 0.5) / 512 * 100}%`;
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.append(element("span", level));
+        frame.append(arrow);
+      }
+    }
+    tile.append(frame, element("div", label, "epi-guide-angle"));
+    frames.append(tile);
+  }
+  guide.append(frames, element("figcaption", "Three of the 204 DimRatio views for this edit. The arrows mark the rows used to build the three EPI columns below."));
+  return guide;
 }
 
 function compare([slug, title, defaultAxis]) {
   const wrap = element("div");
   const panels = element("div");
   const draw = axis => {
-    panels.replaceChildren(labeledPanel(
+    panels.replaceChildren(epiViewGuide(slug, title, axis), labeledPanel(
       `${assets}/labeled/comparison/${slug}/${axis.toLowerCase()}_p20.webp`,
-      `${title}, ${axis} +20%. Rows: TRELLIS, GaussianEditor, DimRatio. Columns: semantic heights 0.35, 0.50, 0.65.`,
-      1118, 405));
+      `${title}, requested edit: ${axis} +20%. Rows: TRELLIS, GaussianEditor, DimRatio. Columns: EPI scanlines at 35%, 50%, and 65% of object height above the base.`,
+      1118, 405, ["Lower (35%)", "Middle (50%)", "Upper (65%)"]));
   };
   wrap.append(options(["Width", "Depth", "Height"].map(axis => axis + " +20%"),
     defaultAxis + " +20%", option => draw(option.split(" ")[0])), panels);

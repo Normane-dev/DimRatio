@@ -70,6 +70,32 @@ figcaption strong { color: var(--ink); }
 .board-scroll { overflow-x: auto; }
 .sweep-board { min-width: 620px; }
 .comparison-board { min-width: 500px; }
+.epi-heading { margin-left: 19.1413%; text-align: center; font-weight: 700; line-height: 1.25; }
+.epi-heading-title { color: var(--muted); font-size: .9rem; padding-block: 3px 6px; border-bottom: 1px solid var(--line); }
+.epi-heading-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 5px 6px; }
+/* Remove only the existing 44px header in the 1118 × 405 EPI panels. */
+.epi-image { overflow: hidden; }
+.epi-image img { margin-top: -3.9356%; }
+.epi-view-guide { max-width: 595px; margin: 13px auto 18px; }
+.epi-guide-frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; text-align: center; }
+.epi-guide-frame { position: relative; }
+.epi-guide-angle { margin-top: 3px; font-size: .8rem; font-weight: 700; }
+.epi-view-guide figcaption { margin-top: 5px; text-align: center; font-size: .84rem; }
+.epi-guide-arrow {
+  position: absolute; left: 7%; right: 4%;
+  border-top: 1px dashed white;
+  filter: drop-shadow(0 1px 1px #161616);
+  pointer-events: none;
+}
+.epi-guide-arrow::before {
+  content: ""; position: absolute; left: -2px; top: -5px;
+  border-block: 4px solid transparent; border-right: 7px solid white;
+}
+.epi-guide-arrow span {
+  position: absolute; right: -1px; top: -1px; transform: translateY(-50%);
+  background: #fff; color: #232323; border-radius: 2px; padding: 0 3px;
+  font-size: clamp(.56rem, 1.4vw, .76rem); font-weight: 700; line-height: 1.35;
+}
 #ablation-gallery .board-scroll { max-width: 800px; margin-inline: auto; }
 .board-row { display: grid; grid-template-columns: 99px minmax(0, 1fr); gap: 8px; align-items: center; margin-block: 5px; }
 .board-row strong { font-size: .86rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
