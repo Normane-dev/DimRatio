@@ -1,6 +1,6 @@
 # DimRatio — Anonymous Review Artifact
 
-**[Open the interactive project page ↗](https://normane-dev.github.io/DimRatio/)**
+**[Open the Project Page for more cases](https://normane-dev.github.io/DimRatio/)**
 
 The page includes six-view sweeps with positive and negative edits from 10% to 50%, RGB EPI comparisons with TRELLIS and GaussianEditor, and an ablation of Independent 2D, Shared 2D, and DimRatio (Shared 3D). Use **Previous / Next case** to browse objects and **Increase / Decrease** to switch the direction of the sweep. Static previews are included below.
 
