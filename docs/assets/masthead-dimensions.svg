@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" fill="none">
+  <defs>
+    <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse">
+      <path d="M19 0H0V19" stroke="#a4b3c4" stroke-opacity=".3" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <path d="M25 15h197v152H25z" fill="url(#grid)"/>
+  <g stroke="#829ab4" stroke-width="1.15" stroke-dasharray="4 4" stroke-linejoin="round">
+    <path d="M48 63 148 40l44 23v68l-100 23-44-23zM48 63l44 23 100-23M92 86v68M148 40v67l-100 24m100-24 44 24"/>
+  </g>
+  <g stroke="#537495" stroke-width="1.45" stroke-linejoin="round">
+    <path d="m78 80 66-15 25 13-66 16z" fill="#eaf0f6"/>
+    <path d="M78 80v45l25 13V94z" fill="#dce7f1"/>
+    <path d="m103 138 66-15V78l-66 16z" fill="#e7eef5"/>
+    <path d="M103 108l66-15m-66 30 66-15" stroke-opacity=".33"/>
+  </g>
+  <g stroke="#95604f" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M101 166l89-21m-84 16-5 5 7 2m76-25 6 2-4 5"/>
+    <path d="M207 62v68m-3-63 3-5 3 5m-6 58 3 5 3-5"/>
+    <path d="m50 49 90-21m-85 16-5 5 7 2m76-25 7 2-5 5"/>
+    <path d="m34 68 30 16m-27-10-3-6 7-1m16 17h7l-3-6"/>
+  </g>
+  <g fill="#805445" font-family="Georgia, serif" font-style="italic" font-size="14">
+    <text x="147" y="171">W</text><text x="215" y="100">H</text><text x="34" y="94">D</text>
+  </g>
+</svg>
