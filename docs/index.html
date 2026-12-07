@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="DimRatio: geometric multi-view generation with explicit dimension control.">
   <title>DimRatio — Geometric Multi-view Generation</title>
-  <link rel="stylesheet" href="gallery.css?v=daaw-comparison">
-  <script src="gallery.js?v=wave2-cases" defer></script>
+  <link rel="stylesheet" href="gallery.css?v=appearance-study">
+  <script src="gallery.js?v=appearance-study" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#results">Skip to results</a>
@@ -161,6 +161,8 @@
       <a href="#dimension-sweep">Dimension Sweep</a>
       <a href="#method-comparison">External Methods</a>
       <a href="#control-ablation">Control Ablation</a>
+      <a href="#more-cases">More Cases</a>
+      <a href="#logo-and-lettering">Logo and Lettering</a>
     </nav>
     <section id="dimension-sweep" class="result-section" aria-labelledby="dimension-sweep-title">
       <h3 id="dimension-sweep-title">Dimension Sweep</h3>
@@ -179,6 +181,22 @@
       <h3 id="control-ablation-title">Control Mechanism Ablation</h3>
       <p>Independent 2D, Shared 2D, and DimRatio (Shared 3D) are compared under the same requested change.</p>
       <div id="ablation-gallery"></div>
+    </section>
+    <section id="more-cases" class="result-section" aria-labelledby="more-cases-title">
+      <h3 id="more-cases-title">More Cases</h3>
+      <p class="appearance-lead">Materials, repeated patterns, and decorative prints</p>
+      <p>ShapeSync changes the product dimensions and renders new position and normal maps. A frozen generator uses those maps, the original reference image, and optional text to synthesize appearance. It does not transfer the original texture directly onto the mesh.</p>
+      <p><strong>What to look for.</strong> The generated views can retain the material, palette, and general pattern style, even without text. Appearance prompts can improve some motifs, but their spacing, placement, and fine details can change. The examples below include these differences.</p>
+      <p class="gallery-note">Across both galleries, the three settings share the same reference image, proxy, control maps, cameras, and seed. Basic View shows the original proportions with the default prompt. Closeups are not aligned pixel by pixel.</p>
+      <div id="appearance-material-gallery"></div>
+      <noscript><p><a href="assets/case-gallery/appearance/damask-ottoman/width_p20-detail.jpg">Open an example closeup</a>.</p></noscript>
+    </section>
+    <section id="logo-and-lettering" class="result-section" aria-labelledby="logo-and-lettering-title">
+      <h3 id="logo-and-lettering-title">Logo and Lettering</h3>
+      <p>A logo may need to move or change size to fit a resized surface, but its letterforms and aspect ratio should remain intact. ShapeSync controls product dimensions and does not impose separate constraints on the layout or legibility of logos and lettering.</p>
+      <p><strong>What to look for.</strong> These examples often place marks near the correct region, but the original letters and small symbols are not reliably reproduced, even when the prompt spells out the logo. Some glyph errors already appear in Basic View, before any dimension change.</p>
+      <div id="appearance-lettering-gallery"></div>
+      <noscript><p><a href="assets/case-gallery/appearance/space-heater/height_p20-detail.jpg">Open the wordmark closeup</a>.</p></noscript>
     </section>
   </section>
 

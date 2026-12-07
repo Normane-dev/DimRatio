@@ -129,6 +129,15 @@ figcaption strong { color: var(--ink); }
 .comparison-table .comparison-ours th { font-weight: 700; }
 .comparison-method-note { display: block; margin-top: 2px; color: var(--muted); font-size: var(--size-label); }
 
+.appearance-lead { font-weight: 600; }
+#more-cases > p + p, #logo-and-lettering > p + p { margin-top: 10px; }
+#more-cases .comparison-board, #logo-and-lettering .comparison-board { min-width: 720px; }
+.appearance-observation { margin-top: 9px; }
+.appearance-open { display: inline-block; margin-top: 4px; color: var(--link); }
+.appearance-full-views { margin-top: 11px; }
+.appearance-full-views summary { width: fit-content; color: var(--link); cursor: pointer; font-size: var(--size-note); }
+.appearance-full-views[open] summary { margin-bottom: 8px; }
+
 .gallery-box { margin-top: 13px; min-width: 0; border: 1px solid var(--line); border-radius: 6px; }
 .gallery-nav, .gallery-options { display: flex; align-items: center; gap: 8px; }
 .gallery-nav { justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid var(--line); border-radius: 5px 5px 0 0; background: var(--surface-subtle); }

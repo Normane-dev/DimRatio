@@ -35,6 +35,26 @@ const ablations = [
   ["nailhead-bench-depth_p40", "Nailhead bench", "Depth +40%"],
   ["drawer-cabinet-height_m30", "White drawer cabinet", "Height −30%"],
 ];
+const materials = [
+  ["damask-ottoman", "Damask ottoman", "Width", "Specific print", 641,
+    "The top view retains the floral medallion style, but individual motifs and spacing change."],
+  ["geometric-pillow", "Geometric pillow", "Width", "Repeated pattern", 383,
+    "The palette and lattice remain recognizable, while some links between motifs change."],
+  ["plaid-pillow", "Plaid pillow", "Width", "Repeated pattern", 383,
+    "The check pattern remains recognizable; individual bands need not align exactly with the reference."],
+  ["velvet-sofa", "Green velvet sofa", "Width", "Complex texture", 383,
+    "All three settings retain the main green tone and velvet appearance."],
+  ["pine-table", "Reclaimed pine side table", "Width", "Complex texture", 641,
+    "Wood grain remains visible, but its exact layout changes and some views show structural artifacts."],
+  ["floral-canvas", "Floral canvas", "Width", "Specific print", 383,
+    "The flowers remain recognizable. Preprocessing removes part of the pale printed ground, which the generator does not restore."],
+];
+const lettering = [
+  ["space-heater", "Portable space heater", "Height", "Front wordmark", 383,
+    "The wordmark is near the intended position below the grille, but its spelling is not accurate."],
+  ["paper-shredder", "Paper shredder", "Width", "Top panel lettering", 383,
+    "The top panel contains text and symbol shapes, but the original wordmark and warnings are not reliably readable."],
+];
 
 function element(tag, text, name) {
   const node = document.createElement(tag);
@@ -215,8 +235,32 @@ function compare([slug, title, defaultEdit, selected]) {
   return wrap;
 }
 
+function appearance([slug, title, axis, feature, cropHeight, observation]) {
+  const wrap = element("div");
+  const panels = element("div");
+  const edits = [`${axis} +20%`, `${axis} −20%`];
+  const draw = edit => {
+    const key = `${axis.toLowerCase()}_${edit === edits[0] ? "p" : "m"}20`;
+    const source = `${assets}/appearance/${slug}/${key}`;
+    const order = "Original reference, Basic View, Image Only, Default Prompt, and Appearance Enhanced Prompt.";
+    const full = element("details", "", "appearance-full-views");
+    full.append(element("summary", "Show complete six views"),
+      labeledPanel(`${source}-six.jpg`, `${title}, ${edit}. ${order}`, 1250, 784));
+    const closeup = element("a", "Open closeup at full size", "gallery-note appearance-open");
+    closeup.href = `${source}-detail.jpg`;
+    panels.replaceChildren(labeledPanel(`${source}-detail.jpg`,
+      `${title}, ${edit}, enlarged ${feature.toLowerCase()}. ${order}`, 1500, cropHeight),
+      element("p", observation, "gallery-note appearance-observation"), closeup, full);
+  };
+  wrap.append(element("p", feature, "gallery-note"), options(edits, edits[0], draw), panels);
+  draw(edits[0]);
+  return wrap;
+}
+
 carousel("sweep-gallery", sweeps, sweep);
 carousel("external-gallery", external, compare);
+carousel("appearance-material-gallery", materials, appearance);
+carousel("appearance-lettering-gallery", lettering, appearance);
 carousel("ablation-gallery", ablations, ([slug, title, condition]) => {
   const wrap = element("div");
   wrap.append(element("p", `Requested change: ${condition}`, "gallery-note"),
