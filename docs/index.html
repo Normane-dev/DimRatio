@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="DimRatio: geometric multi-view generation with explicit dimension control.">
   <title>DimRatio — Geometric Multi-view Generation</title>
-  <link rel="stylesheet" href="gallery.css?v=wave2-cases">
+  <link rel="stylesheet" href="gallery.css?v=wide-visual-intro">
   <script src="gallery.js?v=wave2-cases" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#results">Skip to results</a>
 <header id="top" class="paper-header">
-  <img class="masthead-art masthead-art-views" src="assets/masthead-views.svg" width="240" height="190" alt="">
-  <img class="masthead-art masthead-art-dimensions" src="assets/masthead-dimensions.svg" width="240" height="190" alt="">
-  <div class="paper-heading">
+  <div class="paper-hero">
+    <div class="paper-heading">
     <h1><span class="project-name">DimRatio<span class="title-punctuation">:</span></span> <span class="project-subtitle">Geometric Multi-view Generation<br class="title-break"> with Explicit Dimension Control</span></h1>
     <div class="paper-byline">
       <ul class="paper-authors" aria-label="Authors">
@@ -32,6 +31,43 @@
       <a href="#results">Qualitative Results</a>
       <a href="#artifact">Runnable Demo</a>
     </nav>
+    </div>
+    <figure class="hero-sample hero-sample-views">
+      <p class="hero-sample-title">Standard view completion</p>
+      <div class="hero-sample-tiles">
+        <div>
+          <div class="hero-tile hero-tile-front"><img src="assets/case-gallery/sweep/nailhead-bench/baseline.webp" width="1066" height="176" alt="Generated front view of a nailhead bench"></div>
+          <span>Front</span>
+        </div>
+        <div>
+          <div class="hero-tile hero-tile-right"><img src="assets/case-gallery/sweep/nailhead-bench/baseline.webp" width="1066" height="176" alt="Generated right view of the bench"></div>
+          <span>Right</span>
+        </div>
+        <div>
+          <div class="hero-tile hero-tile-top"><img src="assets/case-gallery/sweep/nailhead-bench/baseline.webp" width="1066" height="176" alt="Generated top view of the bench"></div>
+          <span>Top</span>
+        </div>
+      </div>
+      <figcaption>Three of six generated views.</figcaption>
+    </figure>
+    <figure class="hero-sample hero-sample-dimensions">
+      <p class="hero-sample-title">Explicit dimension control</p>
+      <div class="hero-sample-tiles">
+        <div>
+          <div class="hero-tile hero-tile-front"><img src="assets/case-gallery/sweep/white-stool/height_m30.webp" width="1066" height="176" alt="Front view of a white bar stool with height reduced by 30 percent"></div>
+          <span>−30%</span>
+        </div>
+        <div>
+          <div class="hero-tile hero-tile-front"><img src="assets/case-gallery/sweep/white-stool/baseline.webp" width="1066" height="176" alt="Front view of the white bar stool at the original height"></div>
+          <span>Original</span>
+        </div>
+        <div>
+          <div class="hero-tile hero-tile-front"><img src="assets/case-gallery/sweep/white-stool/height_p30.webp" width="1066" height="176" alt="Front view of the white bar stool with height increased by 30 percent"></div>
+          <span>+30%</span>
+        </div>
+      </div>
+      <figcaption>Height changes under the same camera.</figcaption>
+    </figure>
   </div>
 </header>
 
