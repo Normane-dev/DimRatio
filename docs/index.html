@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="DimRatio: geometric multi-view generation with explicit dimension control.">
   <title>DimRatio — Geometric Multi-view Generation</title>
-  <link rel="stylesheet" href="gallery.css?v=research-page-type">
+  <link rel="stylesheet" href="gallery.css?v=daaw-comparison">
   <script src="gallery.js?v=wave2-cases" defer></script>
 </head>
 <body>
@@ -113,6 +113,46 @@
       </a>
       <figcaption><strong>Overview of DimRatio.</strong> ViewForge completes missing standard views with guidance from a shared 3D proxy. ShapeSync applies DAAW along the requested axes and renders transformed normal and position guidance from the same cameras.</figcaption>
     </figure>
+  </section>
+
+  <section id="daaw-comparison" class="paper-section prose" aria-labelledby="daaw-comparison-title">
+    <h2 id="daaw-comparison-title">DAAW Geometry Comparison</h2>
+    <p id="daaw-protocol">We evaluate 16 objects with separate ±20% edits along width, depth, and height (96 edits). Target extent counts use all 96 edits; Detail Distortion measures saliency-weighted edge-length change on the 95 conditions that match the target extents for all three methods.</p>
+    <div class="comparison-table-scroll" role="region" aria-label="DAAW comparison table" tabindex="0">
+      <table class="comparison-table" aria-describedby="daaw-protocol">
+        <colgroup span="2"></colgroup>
+        <colgroup span="4"></colgroup>
+        <thead>
+          <tr>
+            <th scope="col" rowspan="2">Method</th>
+            <th scope="col" rowspan="2">Target Extent<br>Satisfied ↑</th>
+            <th scope="colgroup" colspan="4">Detail Distortion ↓</th>
+          </tr>
+          <tr>
+            <th scope="col">Overall</th>
+            <th scope="col">Width</th>
+            <th scope="col">Depth</th>
+            <th scope="col">Height</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Uniform Axis Scaling</th>
+            <td><strong>96/96</strong></td><td>0.0668</td><td>0.0674</td><td>0.0628</td><td>0.0700</td>
+          </tr>
+          <tr>
+            <th scope="row">Detail-Aware Resizing<span class="comparison-method-note">Kraevoy et al., reimplementation</span></th>
+            <td>95/96</td><td>0.0711</td><td>0.0905</td><td>0.0572</td><td>0.0651</td>
+          </tr>
+          <tr class="comparison-ours">
+            <th scope="row">DAAW (Ours)</th>
+            <td><strong>96/96</strong></td><td><strong>0.0553</strong></td><td><strong>0.0572</strong></td><td><strong>0.0496</strong></td><td><strong>0.0589</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>DAAW reaches the target extents in all 96 edits and reduces mean Detail Distortion by <strong>17.2%</strong> versus uniform axis scaling and <strong>22.2%</strong> versus the detail-aware resizing baseline. The advantage is most consistent for width edits.</p>
+    <p class="gallery-note"><strong>Reference.</strong> V. Kraevoy, A. Sheffer, A. Shamir, and D. Cohen-Or. <a href="https://doi.org/10.1145/1409060.1409064"><cite>Non-homogeneous Resizing of Complex Models</cite></a>. ACM Transactions on Graphics, 2008.</p>
   </section>
 
   <section id="results" class="paper-section" aria-labelledby="results-title">

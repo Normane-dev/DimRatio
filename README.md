@@ -52,6 +52,20 @@ At the ±50% bounds, the DAAW constraints yield uniform scaling along the edited
 
 ## Additional comparisons
 
+### DAAW geometry comparison
+
+We evaluate 16 objects with separate ±20% edits along width, depth, and height (96 edits). Target extent counts use all 96 edits; Detail Distortion measures saliency-weighted edge-length change on the 95 conditions that match the target extents for all three methods.
+
+| Method | Target Extent Satisfied ↑ | Overall ↓ | Width ↓ | Depth ↓ | Height ↓ |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Uniform Axis Scaling | **96/96** | 0.0668 | 0.0674 | 0.0628 | 0.0700 |
+| Detail-Aware Resizing (Kraevoy et al., reimplementation) | 95/96 | 0.0711 | 0.0905 | 0.0572 | 0.0651 |
+| **DAAW (Ours)** | **96/96** | **0.0553** | **0.0572** | **0.0496** | **0.0589** |
+
+DAAW reaches the target extents in all 96 edits and reduces mean Detail Distortion by 17.2% versus uniform axis scaling and 22.2% versus the detail-aware resizing baseline. The advantage is most consistent for width edits.
+
+**Reference.** V. Kraevoy, A. Sheffer, A. Shamir, and D. Cohen-Or. [*Non-homogeneous Resizing of Complex Models*](https://doi.org/10.1145/1409060.1409064). ACM Transactions on Graphics, 2008.
+
 ### External methods
 
 | Wood table · Depth +20% | Stone table lamp · Height +20% |
