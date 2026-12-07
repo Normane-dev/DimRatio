@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="DimRatio: geometric multi-view generation with explicit dimension control.">
   <title>DimRatio — Geometric Multi-view Generation</title>
-  <link rel="stylesheet" href="gallery.css?v=wide-visual-intro">
+  <link rel="stylesheet" href="gallery.css?v=research-page-type">
   <script src="gallery.js?v=wave2-cases" defer></script>
 </head>
 <body>
@@ -27,56 +27,77 @@
       </ul>
     </div>
     <nav class="page-links" aria-label="Project sections">
-      <a href="#method">Method</a>
-      <a href="#results">Qualitative Results</a>
-      <a href="#artifact">Runnable Demo</a>
+      <a href="#method"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M7.5 8h9m-9 4h9m-9 4h5"/></svg>Method</a>
+      <a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><circle cx="9" cy="9" r="1.4"/><path d="m4 17 5-4 3 2.5 4.5-4 4 3.5"/></svg>Qualitative Results</a>
+      <a href="#artifact"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="m7.5 9 3 3-3 3m5.5 0h3.5"/></svg>Runnable Demo</a>
     </nav>
     </div>
-    <figure class="hero-sample hero-sample-views">
-      <p class="hero-sample-title">Standard view completion</p>
-      <div class="hero-sample-tiles">
+    <figure class="hero-preview hero-preview-views" aria-label="Three views of a nailhead bench">
+      <img class="hero-preview-icon" src="assets/masthead-views.svg" width="240" height="190" alt="">
+      <div class="hero-preview-strip">
         <div>
-          <div class="hero-tile hero-tile-front"><img src="assets/case-gallery/sweep/nailhead-bench/baseline.webp" width="1066" height="176" alt="Generated front view of a nailhead bench"></div>
+          <div class="hero-crop"><img src="assets/case-gallery/sweep/nailhead-bench/baseline.webp" width="1066" height="176" alt="Nailhead bench from the front"></div>
           <span>Front</span>
         </div>
         <div>
-          <div class="hero-tile hero-tile-right"><img src="assets/case-gallery/sweep/nailhead-bench/baseline.webp" width="1066" height="176" alt="Generated right view of the bench"></div>
+          <div class="hero-crop hero-crop-right"><img src="assets/case-gallery/sweep/nailhead-bench/baseline.webp" width="1066" height="176" alt="Nailhead bench from the right"></div>
           <span>Right</span>
         </div>
         <div>
-          <div class="hero-tile hero-tile-top"><img src="assets/case-gallery/sweep/nailhead-bench/baseline.webp" width="1066" height="176" alt="Generated top view of the bench"></div>
+          <div class="hero-crop hero-crop-top"><img src="assets/case-gallery/sweep/nailhead-bench/baseline.webp" width="1066" height="176" alt="Nailhead bench from above"></div>
           <span>Top</span>
         </div>
       </div>
-      <figcaption>Three of six generated views.</figcaption>
     </figure>
-    <figure class="hero-sample hero-sample-dimensions">
-      <p class="hero-sample-title">Explicit dimension control</p>
-      <div class="hero-sample-tiles">
+    <figure class="hero-preview hero-preview-dimensions" aria-label="White bar stool at three heights">
+      <img class="hero-preview-icon" src="assets/masthead-dimensions.svg" width="240" height="190" alt="">
+      <div class="hero-preview-strip">
         <div>
-          <div class="hero-tile hero-tile-front"><img src="assets/case-gallery/sweep/white-stool/height_m30.webp" width="1066" height="176" alt="Front view of a white bar stool with height reduced by 30 percent"></div>
+          <div class="hero-crop"><img src="assets/case-gallery/sweep/white-stool/height_m30.webp" width="1066" height="176" alt="White bar stool with height reduced by 30 percent"></div>
           <span>−30%</span>
         </div>
         <div>
-          <div class="hero-tile hero-tile-front"><img src="assets/case-gallery/sweep/white-stool/baseline.webp" width="1066" height="176" alt="Front view of the white bar stool at the original height"></div>
+          <div class="hero-crop"><img src="assets/case-gallery/sweep/white-stool/baseline.webp" width="1066" height="176" alt="White bar stool at the original height"></div>
           <span>Original</span>
         </div>
         <div>
-          <div class="hero-tile hero-tile-front"><img src="assets/case-gallery/sweep/white-stool/height_p30.webp" width="1066" height="176" alt="Front view of the white bar stool with height increased by 30 percent"></div>
+          <div class="hero-crop"><img src="assets/case-gallery/sweep/white-stool/height_p30.webp" width="1066" height="176" alt="White bar stool with height increased by 30 percent"></div>
           <span>+30%</span>
         </div>
       </div>
-      <figcaption>Height changes under the same camera.</figcaption>
     </figure>
   </div>
 </header>
 
 <main class="page">
   <figure class="teaser">
-    <a href="assets/complete_function.png" aria-label="Open the full-resolution qualitative overview">
-      <img fetchpriority="high" src="assets/complete_function.png" alt="Reference image, six standard views, three independent dimension increases, and typical failure modes">
+    <a class="teaser-results" href="assets/complete_function.png" aria-label="Open the full-resolution qualitative overview">
+      <img fetchpriority="high" src="assets/complete_function.png" width="1257" height="1323" alt="Reference image, six standard views, and three independent dimension increases">
     </a>
-    <figcaption><strong>Geometric multi-view generation.</strong> Given a reference image, DimRatio completes six standard views and generates variants with independent changes in depth, height, and width. Dashed boxes mark views where the edited dimension is visible. The bottom row illustrates three typical failure modes.</figcaption>
+    <div class="failure-examples" role="group" aria-labelledby="failure-title">
+      <p id="failure-title">Typical failure modes</p>
+      <div class="failure-grid">
+        <div>
+          <svg role="img" aria-label="Camera diagram with missing top and bottom views" width="332" height="287" viewBox="178 960 332 287">
+            <image href="assets/complete_function.png" width="1257" height="1323"/>
+          </svg>
+          <p>1. Incomplete view coverage</p>
+        </div>
+        <div>
+          <svg role="img" aria-label="Side and front views of a sofa with inconsistent heights" width="443" height="287" viewBox="530 960 443 287">
+            <image href="assets/complete_function.png" width="1257" height="1323"/>
+          </svg>
+          <p>2. Inconsistent proportions</p>
+        </div>
+        <div>
+          <svg role="img" aria-label="Chair with distorted armrests marked by red boxes" width="227" height="287" viewBox="1021 960 227 287">
+            <image href="assets/complete_function.png" width="1257" height="1323"/>
+          </svg>
+          <p>3. Structural distortion</p>
+        </div>
+      </div>
+    </div>
+    <figcaption><strong>Geometric multi-view generation.</strong> Given a reference image, DimRatio completes six standard views and generates variants with independent changes in depth, height, and width. Dashed boxes mark views where the edited dimension is visible.</figcaption>
   </figure>
 
   <section id="abstract" class="paper-section prose" aria-labelledby="abstract-title">
