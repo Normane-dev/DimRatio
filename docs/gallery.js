@@ -9,9 +9,9 @@ const sweeps = [
   ["wood-bookcase", "Wood bookcase", "Height"],
   ["white-stool", "White bar stool", "Height"],
   ["nailhead-bench", "Nailhead bench", "Depth",
-    { Increase: [10, 30, 50], Decrease: [10, 30] }],
+    { Increase: [10, 20, 30, 40, 50], Decrease: [10, 20, 30, 40] }],
   ["drawer-cabinet", "White drawer cabinet", "Height",
-    { Increase: [10, 30, 50], Decrease: [10, 30, 40] }],
+    { Increase: [10, 20, 30, 50], Decrease: [10, 20, 30, 40] }],
 ];
 // The Stage 29 orbit panels use the same 512px frame and these verified pixel rows.
 const wideFrameRows = [300, 256, 211];
@@ -55,6 +55,16 @@ const lettering = [
   ["paper-shredder", "Paper shredder", "Width", "Top panel lettering", 383,
     "The top panel contains text and symbol shapes, but the original wordmark and warnings are not reliably readable."],
 ];
+const appearanceDoses = {
+  "damask-ottoman": [-50, -40, -30, -20, -10, 10, 20, 40, 50],
+  "geometric-pillow": [-50, -40, -30, -20, -10, 10, 20, 30, 40, 50],
+  "plaid-pillow": [-50, -30, -20, -10, 10, 20, 30, 50],
+  "velvet-sofa": [-30, -20, -10, 10, 20, 30, 40, 50],
+  "pine-table": [-20, 20],
+  "floral-canvas": [-20, 20],
+  "space-heater": [-50, -40, -30, -20, -10, 10, 20, 30, 40, 50],
+  "paper-shredder": [-50, -40, -30, -20, -10, 10, 20, 30, 40, 50],
+};
 
 function element(tag, text, name) {
   const node = document.createElement(tag);
@@ -238,22 +248,27 @@ function compare([slug, title, defaultEdit, selected]) {
 function appearance([slug, title, axis, feature, cropHeight, observation]) {
   const wrap = element("div");
   const panels = element("div");
-  const edits = [`${axis} +20%`, `${axis} −20%`];
+  const labelsByEdit = new Map(appearanceDoses[slug].map(d => [`${d < 0 ? "−" : "+"}${Math.abs(d)}%`, d]));
+  const defaultEdit = "+20%";
   const draw = edit => {
-    const key = `${axis.toLowerCase()}_${edit === edits[0] ? "p" : "m"}20`;
-    const source = `${assets}/appearance/${slug}/${key}`;
+    const dose = labelsByEdit.get(edit);
+    const key = `${axis.toLowerCase()}_${dose < 0 ? "m" : "p"}${Math.abs(dose)}`;
+    const source = `${assets}/appearance-ratios/${slug}/${key}`;
     const order = "Original reference, Basic View, Image Only, Default Prompt, and Appearance Enhanced Prompt.";
     const full = element("details", "", "appearance-full-views");
     full.append(element("summary", "Show complete six views"),
-      labeledPanel(`${source}-six.jpg`, `${title}, ${edit}. ${order}`, 1250, 784));
+      labeledPanel(`${source}-six.webp`, `${title}, ${axis} ${edit}. ${order}`, 1250, 784));
     const closeup = element("a", "Open closeup at full size", "gallery-note appearance-open");
-    closeup.href = `${source}-detail.jpg`;
-    panels.replaceChildren(labeledPanel(`${source}-detail.jpg`,
-      `${title}, ${edit}, enlarged ${feature.toLowerCase()}. ${order}`, 1500, cropHeight),
-      element("p", observation, "gallery-note appearance-observation"), closeup, full);
+    closeup.href = `${source}-detail.webp`;
+    const note = slug === "space-heater" && dose === -50
+      ? "At this setting the front wordmark is largely absent, not simply harder to read." : observation;
+    panels.replaceChildren(labeledPanel(`${source}-detail.webp`,
+      `${title}, ${axis} ${edit}, enlarged ${feature.toLowerCase()}. ${order}`, 1500, cropHeight),
+      element("p", note, "gallery-note appearance-observation"), closeup, full);
   };
-  wrap.append(element("p", feature, "gallery-note"), options(edits, edits[0], draw), panels);
-  draw(edits[0]);
+  wrap.append(element("p", `${feature} · ${axis}`, "gallery-note"),
+    options([...labelsByEdit.keys()], defaultEdit, draw), panels);
+  draw(defaultEdit);
   return wrap;
 }
 
